@@ -10,11 +10,12 @@ PARA CADA verificación de seguridad:
   protocolo_transporte = version_tls_negociada_en_subida
   estado_reposo = cifrado_en_almacenamiento_del_archivo
   codigo_acceso_tercero = respuesta_http_al_abrir_enlace_de_cuenta_A_desde_cuenta_B
+  codigo_sin_sesion = respuesta_http_al_abrir_enlace_de_cuenta_A_sin_sesion_iniciada
   cuenta_creada_sin_acepto = resultado_registro_cuando_politica_no_es_aceptada
   consentimiento_registrado = marca_fecha_hora_cuando_politica_es_aceptada
 
 ACEPTAR SI:
-  protocolo_transporte >= TLS 1.2 (HTTPS) Y estado_reposo == cifrado Y codigo_acceso_tercero == 403 ("No tienes acceso", 0 contenido visible) Y cuenta_creada_sin_acepto == falso Y consentimiento_registrado == verdadero
+  protocolo_transporte >= TLS 1.2 (HTTPS) Y estado_reposo == cifrado Y codigo_acceso_tercero == 403 ("No tienes acceso", 0 contenido visible) Y codigo_sin_sesion == 401 Y cuenta_creada_sin_acepto == falso Y consentimiento_registrado == verdadero
 
 SI NO:
   Bloquear despliegue a producción y corregir configuración TLS, reglas de autorización por propietario o validación de consentimiento

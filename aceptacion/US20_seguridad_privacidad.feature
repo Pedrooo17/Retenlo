@@ -5,36 +5,68 @@ Característica: Proteger apuntes y datos personales (seguridad y privacidad)
   Quiero que mis apuntes y mis datos personales estén protegidos y sean solo míos
   Para subir mi material con tranquilidad
 
+  @AT-14
+  Escenario: Protección de los archivos
+    Dado que Valeria sube un PDF a Retenlo
+    Cuando el archivo se transmite y se almacena
+    Entonces viaja por HTTPS (TLS 1.2 o superior)
+    Y se guarda cifrado
+
+  @AT-15
+  Escenario: Acceso solo del propietario
+    Dado que otro usuario autenticado conoce el enlace de un set de Valeria
+    Cuando intenta abrirlo sin ser su propietario
+    Entonces el sistema responde "No tienes acceso" (código 403)
+    Y no muestra ningún contenido del set
+
+  @AT-16
+  Escenario: Consentimiento y política de privacidad
+    Dado que Valeria va a crear su cuenta
+    Cuando llega al paso de registro
+    Entonces la app le muestra la política de privacidad conforme a la Ley N.° 29733
+    Y solo crea la cuenta después de que Valeria acepta, registrando su consentimiento
+
+  @AT-14 @data-table
   Esquema del escenario: Transmisión segura y cifrado en reposo de los archivos
-    Dado que Valeria Quispe sube "<archivo>" mediante el protocolo "<protocolo>" con versión "<version_tls>"
+    Dado que Valeria sube "<archivo>" mediante "<protocolo>" con "<version_tls>"
     Cuando el sistema procesa la transmisión y el almacenamiento del archivo
-    Entonces el resultado esperado de transporte y reposo es "<resultado_esperado>"
+    Entonces el resultado esperado es "<resultado_esperado>"
 
-  Ejemplos:
-    | archivo                  | protocolo | version_tls | resultado_esperado                                                 |
-    | Contabilidad_Semana3.pdf | HTTPS     | TLS 1.2     | transmisión aceptada por HTTPS y archivo almacenado cifrado        |
-    | Finanzas_Parcial.pdf     | HTTPS     | TLS 1.3     | transmisión aceptada por HTTPS y archivo almacenado cifrado        |
-    | Apuntes_Privados.pdf     | HTTP      | Sin TLS     | conexión rechazada por canal inseguro sin exponer el archivo       |
-    | Resumen_Curso.pdf        | HTTPS     | TLS 1.1     | conexión rechazada por protocolo obsoleto menor a TLS 1.2          |
+    Ejemplos:
+      | archivo                  | protocolo | version_tls | resultado_esperado                                           |
+      | Contabilidad_Semana3.pdf | HTTPS     | TLS 1.3     | transmisión aceptada y archivo almacenado cifrado            |
+      | Finanzas_Parcial.pdf     | HTTPS     | TLS 1.2     | transmisión aceptada y archivo almacenado cifrado            |
+      | Resumen_Curso.pdf        | HTTPS     | TLS 1.1     | conexión rechazada por protocolo menor a TLS 1.2             |
+      | Apuntes_Ciclo.pdf        | HTTPS     | TLS 1.0     | conexión rechazada por protocolo menor a TLS 1.2             |
+      | Apuntes_Privados.pdf     | HTTP      | Sin TLS     | conexión rechazada por canal inseguro sin exponer el archivo |
 
-  Esquema del escenario: Control de acceso estricto del propietario del set
-    Dado que el set "<set_id>" pertenece a Valeria Quispe
-    Cuando "<usuario_solicitante>" intenta acceder al enlace del set "<set_id>"
-    Entonces el sistema responde con código <codigo_http> y "<resultado_acceso>"
+  @AT-15 @data-table
+  Esquema del escenario: Acceso a un set según quién lo abre
+    Dado que el set "set-101" pertenece a Valeria
+    Cuando <usuario> intenta abrir el enlace del set "set-101"
+    Entonces el sistema responde con el código <codigo> y <resultado>
 
-  Ejemplos:
-    | set_id  | usuario_solicitante        | codigo_http | resultado_acceso                                          |
-    | set-101 | Valeria Quispe (propietaria)| 200        | muestra las tarjetas del set de su propiedad              |
-    | set-101 | Otro estudiante autenticado| 403         | muestra "No tienes acceso" sin revelar contenido del set  |
-    | set-101 | Usuario no autenticado     | 403         | muestra "No tienes acceso" sin revelar contenido del set  |
+    Ejemplos:
+      | usuario                                    | codigo | resultado                                         |
+      | Valeria, la propietaria, con sesión activa | 200    | muestra las tarjetas del set                      |
+      | otro usuario autenticado                   | 403    | muestra "No tienes acceso" sin contenido del set  |
+      | una persona sin sesión iniciada            | 401    | pide iniciar sesión sin mostrar contenido del set |
 
+  @AT-16 @data-table
   Esquema del escenario: Consentimiento informado conforme a la Ley N.° 29733
-    Dado que Valeria Quispe llega al paso de registro donde se muestra la política de privacidad (Ley N.° 29733)
-    Cuando "<decision_consentimiento>" y confirma el formulario de registro
-    Entonces la aplicación "<resultado_registro>"
+    Dado que Valeria llega al paso de registro donde se muestra la política de privacidad
+    Cuando <decision> y confirma el formulario de registro
+    Entonces la aplicación <resultado>
 
-  Ejemplos:
-    | decision_consentimiento             | resultado_registro                                            |
-    | acepta la política de privacidad    | crea la cuenta y registra el consentimiento con fecha y hora  |
-    | rechaza la política de privacidad   | no crea la cuenta y mantiene el registro bloqueado            |
-    | deja sin marcar el consentimiento   | no crea la cuenta y solicita aceptar la política de privacidad|
+    Ejemplos:
+      | decision                          | resultado                                                      |
+      | acepta la política de privacidad  | crea la cuenta y registra el consentimiento con fecha y hora   |
+      | rechaza la política de privacidad | no crea la cuenta                                              |
+      | deja sin marcar el consentimiento | no crea la cuenta y solicita aceptar la política de privacidad |
+
+  @alterno
+  Escenario: Valeria no acepta la política de privacidad
+    Dado que Valeria está en el paso de registro y ve la política de privacidad
+    Cuando presiona "No acepto"
+    Entonces la app no crea la cuenta
+    Y no se registra ningún dato personal

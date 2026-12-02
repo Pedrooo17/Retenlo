@@ -2,6 +2,8 @@
 
 Repositorio de especificaciones ejecutables en Gherkin (`# language: es`) y experimentos en seudocódigo para las historias de usuario del proyecto **Retenlo** (1ASI0786 - Ingeniería de Requisitos, UPC).
 
+Etiquetas: @AT-nn (escenario de las Tablas 36 a 38), @alterno (escenario alterno) y @data-table (Esquema del escenario con Ejemplos).
+
 ## Estructura
 
 - `aceptacion/US01_subir_pdf.feature` (`@US01 @EP01 @AT-01 @AT-02`)
