@@ -1,0 +1,18 @@
+EXPERIMENTO EXP-02 (US05 / AT-08 - Usabilidad)
+Objetivo: Verificar que un estudiante nuevo vea su primera flashcard en menos de 60 segundos, en como máximo 4 toques y sin crear cuenta
+
+DATOS:
+  5 estudiantes universitarios que usan Retenlo por primera vez
+  Material de prueba: 1 archivo PDF de curso con texto seleccionable
+  Modalidad: acceso directo en modo invitado (sin registro previo)
+
+PARA CADA estudiante en la muestra:
+  tiempo_primer_uso = hora_primera_flashcard - hora_apertura_app
+  cantidad_toques = toques_realizados_hasta_primera_flashcard
+  solicito_registro = si_mostro_pantalla_registro_obligatorio
+
+ACEPTAR SI:
+  tiempo_primer_uso < 60 segundos Y cantidad_toques <= 4 Y solicito_registro == falso Y no_requirio_ayuda == verdadero en al menos el 80% de los estudiantes (4 de 5)
+
+SI NO:
+  Identificar en qué pantalla se superaron los 4 toques o los 60 segundos y simplificar los pasos del flujo invitado

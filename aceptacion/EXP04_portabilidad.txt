@@ -1,0 +1,17 @@
+EXPERIMENTO EXP-04 (US13 / AT-17, AT-18 - Portabilidad)
+Objetivo: Verificar que Retenlo ejecute el mismo flujo principal y sincronice los mismos sets en Android, iOS y navegadores web de escritorio
+
+DATOS:
+  Dispositivos y navegadores objetivo: Android 10+, iOS 15+, Chrome actualizado (laptop) y Safari actualizado (laptop)
+  1 cuenta de prueba con al menos 1 set creado desde Android y flujo completo (subir, revisar, repasar)
+
+PARA CADA plataforma en la matriz de compatibilidad:
+  flujo_completo_ok = ejecucion_sin_errores(subir, revisar, repasar)
+  funciones_visibles = coincidencia_con_funcionalidades_base
+  sets_sincronizados = coincidencia_de_sets_y_tarjetas_con_cuenta
+
+ACEPTAR SI:
+  flujo_completo_ok == verdadero Y funciones_visibles == verdadero Y sets_sincronizados == verdadero en el 100% de las plataformas objetivo (Android 10+, iOS 15+, Chrome y Safari actualizados)
+
+SI NO:
+  Registrar la plataforma y el paso con fallo o desincronización y corregir la compatibilidad de interfaz o sincronización antes del cierre del Sprint 7

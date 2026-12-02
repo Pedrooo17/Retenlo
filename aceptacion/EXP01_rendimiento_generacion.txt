@@ -1,0 +1,16 @@
+EXPERIMENTO EXP-01 (US04 / AT-07 - Rendimiento)
+Objetivo: Verificar que el set de flashcards se genere en menos de 30 segundos
+
+DATOS:
+  20 documentos PDF de entre 5 y 20 páginas
+  Condición de red: conexión 4G estable
+
+PARA CADA documento en la muestra:
+  tiempo_total = hora_visualizacion_set - hora_subida_pdf
+
+ACEPTAR SI:
+  tiempo_total < 30 segundos en al menos el 95% de los documentos (19 de 20)
+
+SI NO:
+  Identificar los documentos que superaron los 30 segundos y revisar el tiempo de extracción de texto y procesamiento
+  
